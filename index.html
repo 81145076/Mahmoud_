@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahmoud Abdelazeem | Network Security Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font and custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#1A202C', // Deep dark color for background/text
+                        'secondary-gray': '#2D3748', // Slightly lighter dark for cards/sections
+                        'accent-blue': '#4299E1', // Professional blue for accents
+                        'accent-light': '#63B3ED', // Lighter blue for hover effects
+                        'text-light': '#E2E8F0', // Light text on dark background
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        '3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for professional feel */
+        body {
+            background-color: #1A202C;
+            color: #E2E8F0;
+            scroll-behavior: smooth;
+        }
+
+        .section-header {
+            position: relative;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 70%;
+            height: 4px;
+            background-color: #4299E1;
+            border-radius: 9999px;
+        }
+
+        /* Responsive navigation menu for small screens */
+        @media (max-width: 768px) {
+            .mobile-menu-open {
+                display: flex;
+            }
+            .mobile-menu-closed {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans">
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="sticky top-0 z-50 bg-primary-dark/95 backdrop-blur-sm shadow-xl border-b border-secondary-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo/Name -->
+                <div class="flex items-center">
+                    <a href="#hero" class="text-2xl font-bold text-accent-blue tracking-wide">Mahmoud.dev</a>
+                </div>
+
+                <!-- Desktop Menu Links -->
+                <div class="hidden md:flex md:space-x-8">
+                    <a href="#about" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-text-light hover:text-accent-blue transition duration-150">About Me</a>
+                    <a href="#education" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-text-light hover:text-accent-blue transition duration-150">Education</a>
+                    <a href="#vision" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-text-light hover:text-accent-blue transition duration-150">Vision</a>
+                    <a href="#contact" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-text-light hover:text-accent-blue transition duration-150">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-text-light hover:text-accent-blue hover:bg-secondary-gray focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent-blue" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden hidden mobile-menu-closed" id="mobile-menu">
+            <div class="pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-text-light hover:bg-secondary-gray hover:text-accent-blue transition duration-150" onclick="toggleMobileMenu()">About Me</a>
+                <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium text-text-light hover:bg-secondary-gray hover:text-accent-blue transition duration-150" onclick="toggleMobileMenu()">Education</a>
+                <a href="#vision" class="block px-3 py-2 rounded-md text-base font-medium text-text-light hover:bg-secondary-gray hover:text-accent-blue transition duration-150" onclick="toggleMobileMenu()">Vision</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-text-light hover:bg-secondary-gray hover:text-accent-blue transition duration-150" onclick="toggleMobileMenu()">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="flex flex-col md:flex-row items-center justify-between min-h-screen pt-16 -mt-16">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <p class="text-xl text-accent-light mb-2">Hello, I'm</p>
+                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold leading-tight">
+                    Mahmoud<br><span class="text-accent-blue">Abdelazeem.</span>
+                </h1>
+                <h2 class="mt-4 text-3xl font-semibold text-text-light">
+                    Information Security Analyst Student | Network Security Engineer
+                </h2>
+                <div class="mt-8 flex space-x-4">
+                    <a href="#contact" class="px-6 py-3 bg-accent-blue text-white font-bold rounded-lg shadow-lg hover:bg-accent-light transition duration-300 transform hover:scale-105">
+                        Get In Touch
+                    </a>
+                    <a href="#about" class="px-6 py-3 border border-accent-blue text-accent-blue font-bold rounded-lg hover:bg-accent-blue hover:text-primary-dark transition duration-300 transform hover:scale-105">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <!-- Placeholder for profile image -->
+            <div class="md:w-1/2 flex justify-center md:justify-end">
+                <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                    <!-- Outer ring effect -->
+                    <div class="absolute inset-0 rounded-full border-4 border-accent-blue opacity-20 animate-spin-slow"></div>
+                    <!-- Inner image circle -->
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="py-20">
+            <h3 class="text-4xl font-bold section-header">About Me</h3>
+            <div class="bg-secondary-gray p-8 rounded-xl shadow-2xl border border-gray-700">
+                <p class="text-lg leading-relaxed mb-4">
+                    Hi, I'm Mahmoud Abdelazeem. I'm a highly motivated Computer Science graduate
+                    with a strong passion for <span class="text-accent-light font-medium">Networking and Cybersecurity.</span>
+                </p>
+                <p class="text-lg leading-relaxed mb-4">
+                    My journey started at the Faculty of Computers and Information, Minya University,
+                    where I specialized in Information Systems. I've since built a solid background in
+                    Networking and Security through professional training at NTI, including <span class="text-accent-blue font-semibold">Cisco Certified Network Associate (CCNA)</span> and Network Security Associate certifications.
+                </p>
+                <p class="text-lg leading-relaxed mb-4">
+                    I'm passionate about designing, implementing, and securing networks—making sure
+                    systems run smoothly and stay protected. I'm always eager to learn and develop my
+                    skills in network infrastructure and cybersecurity best practices.
+                </p>
+                <p class="text-lg leading-relaxed font-semibold text-accent-light">
+                    Currently, I'm seeking opportunities to grow further in Network Engineering and
+                    Security, where I can contribute my technical knowledge and solve real-world challenges.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. Education Section -->
+        <section id="education" class="py-20">
+            <h3 class="text-4xl font-bold section-header">My Education</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- University Degree Card -->
+                <div class="bg-secondary-gray p-6 rounded-xl shadow-2xl border border-gray-700 hover:border-accent-blue transition duration-300">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <svg class="w-10 h-10 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.05v-5.05zM12 14l-6.16-3.422a12.083 12.083 0 00-.665 6.479A11.952 11.952 0 0112 20.05v-5.05z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg>
+                        <h4 class="text-2xl font-semibold text-text-light">Bachelor of Computer Science</h4>
+                    </div>
+                    <p class="text-lg text-gray-400">Minya University</p>
+                    <p class="text-md text-gray-500 mt-1">June 2021 - 2025</p>
+                    <p class="text-md mt-4">Department: <span class="font-medium text-accent-light">Information System</span></p>
+                    <p class="text-md">Final Grade: <span class="font-medium text-accent-light">Good</span></p>
+                </div>
+
+                <!-- Certifications/Training Card -->
+                <div class="bg-secondary-gray p-6 rounded-xl shadow-2xl border border-gray-700 hover:border-accent-blue transition duration-300">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <svg class="w-10 h-10 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2c4.329 0 8.303 2.502 9.873 6.643a12 12 0 010 8.014c-1.57 4.14-5.544 6.643-9.873 6.643a12 12 0 01-9.873-6.643 12 12 0 010-8.014C3.697 4.502 7.671 2 12 2z"/></svg>
+                        <h4 class="text-2xl font-semibold text-text-light">Professional Training & Certs</h4>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 text-lg text-gray-300">
+                        <li>Cisco Certified Network Associate (CCNA)</li>
+                        <li>Network Security Associate Certification</li>
+                        <li>Professional Training at NTI</li>
+                        <li>Focus on Networking and Security fundamentals.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Vision Section -->
+        <section id="vision" class="py-20">
+            <h3 class="text-4xl font-bold section-header">My Professional Vision</h3>
+            <div class="space-y-6">
+                <!-- Vision Point 1 -->
+                <div class="flex items-start bg-secondary-gray p-6 rounded-xl shadow-2xl border border-gray-700">
+                    <div class="flex-shrink-0 mr-4">
+                        <span class="text-3xl font-extrabold text-accent-blue">01.</span>
+                    </div>
+                    <div>
+                        <p class="text-xl font-semibold mb-2">Network Security Leadership</p>
+                        <p class="text-lg text-gray-300">
+                            To become a skilled Network Security Engineer who can design, secure, and
+                            maintain reliable infrastructures that support organizations in achieving their goals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Vision Point 2 -->
+                <div class="flex items-start bg-secondary-gray p-6 rounded-xl shadow-2xl border border-gray-700">
+                    <div class="flex-shrink-0 mr-4">
+                        <span class="text-3xl font-extrabold text-accent-blue">02.</span>
+                    </div>
+                    <div>
+                        <p class="text-xl font-semibold mb-2">Continuous Technical Mastery</p>
+                        <p class="text-lg text-gray-300">
+                            To continuously improve my technical expertise in Networking and
+                            Cybersecurity, staying updated with the latest technologies and best
+                            practices to solve real-world security challenges.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section -->
+        <section id="contact" class="py-20">
+            <h3 class="text-4xl font-bold section-header">Get In Touch</h3>
+            <div class="bg-secondary-gray p-8 rounded-xl shadow-2xl border border-gray-700">
+                <p class="text-xl leading-relaxed mb-6">
+                    I'm currently looking for new opportunities in Network Engineering and Security. Feel free to connect with me!
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Email -->
+                    <div class="flex items-center space-x-4 bg-primary-dark p-4 rounded-lg border border-gray-600 hover:border-accent-blue transition duration-300">
+                        <svg class="w-8 h-8 text-accent-blue flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-9 12V4"/></svg>
+                        <div>
+                            <p class="text-sm text-gray-400">Email Address</p>
+                            <a href="mailto:aboelmym@gmail.com" class="text-lg font-medium text-text-light hover:text-accent-blue">aboelmym@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="flex items-center space-x-4 bg-primary-dark p-4 rounded-lg border border-gray-600 hover:border-accent-blue transition duration-300">
+                        <svg class="w-8 h-8 text-accent-blue flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <div>
+                            <p class="text-sm text-gray-400">Phone Number</p>
+                            <span class="text-lg font-medium text-text-light">+20 1092128893</span>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn/Portfolio Link -->
+                    <div class="flex items-center space-x-4 bg-primary-dark p-4 rounded-lg border border-gray-600 hover:border-accent-blue transition duration-300">
+                        <svg class="w-8 h-8 text-accent-blue flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.528-4 0v5.604h-3v-11h3v1.765c1.395-2.11 4-2.28 4-2.28 2.058 0 3 1.587 3 3.5v7.955z"/></svg>
+                        <div>
+                            <p class="text-sm text-gray-400">LinkedIn / Portfolio</p>
+                            <a href="https://www.reallygreatsite.com" target="_blank" class="text-lg font-medium text-text-light hover:text-accent-blue">www.reallygreatsite.com</a>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="flex items-center space-x-4 bg-primary-dark p-4 rounded-lg border border-gray-600 hover:border-accent-blue transition duration-300">
+                        <svg class="w-8 h-8 text-accent-blue flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a4 4 0 11-8 0 4 4 0 018 0z"/><path fill-rule="evenodd" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm7 9h-2v2h2v-2zm-5 6v-2h-2v2h2zm-4 0v-2H6v2h2z"/></svg>
+                        <div>
+                            <p class="text-sm text-gray-400">Social Handle (e.g., Miniya_shalpy)</p>
+                            <span class="text-lg font-medium text-text-light">Miniya_shalpy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-gray mt-12 py-6 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2025 Mahmoud Abdelazeem. Designed with passion for Cybersecurity.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.getElementById('mobile-menu-btn');
+            const menuIcon = button.querySelector('.block'); // Hamburger icon
+            const closeIcon = button.querySelector('.hidden'); // X icon
+
+            if (menu.classList.contains('mobile-menu-closed')) {
+                // Open menu
+                menu.classList.remove('mobile-menu-closed');
+                menu.classList.add('mobile-menu-open');
+                menu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+                button.setAttribute('aria-expanded', 'true');
+            } else {
+                // Close menu
+                menu.classList.add('mobile-menu-closed');
+                menu.classList.remove('mobile-menu-open');
+                menu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                button.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        // Add event listener for the mobile menu button
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+    </script>
+</body>
+</html>
